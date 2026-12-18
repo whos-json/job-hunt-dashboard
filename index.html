@@ -9,7 +9,7 @@
 </div>
 <script>
 var RAW = "https://raw.githubusercontent.com/whos-json/job-hunt-dashboard/main/tunnel_url.txt";
-function go(u) { location.replace(u); }
+function go(u) { location.replace(u + (u.indexOf('?')>=0?'&':'?') + 't=' + Date.now()); }
 function offline() {
   document.getElementById("m").innerHTML =
     "Dashboard server not reachable yet.<br><br>On this PC: <a href='http://127.0.0.1:8097/'>http://127.0.0.1:8097/</a>" +
