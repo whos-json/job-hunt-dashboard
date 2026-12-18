@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Dashboard</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b0e14;color:#e8e8ea;display:grid;place-items:center;min-height:100vh;margin:0}
+.card{max-width:460px;padding:26px 28px;border:1px solid #262c38;border-radius:14px;background:#11151d;line-height:1.55}
+h1{font-size:18px;margin:0 0 10px}
+a{color:#7aa2f7}
+small{color:#9aa0ab}
+</style></head>
+<body><div class="card" id="c">
+<h1>Job Dashboard</h1>
+Opening the local dashboard&hellip;<br><small>This page is only a doorway &mdash; the dashboard itself runs on your PC.</small>
+</div>
+<script>
+var LOCAL = "http://127.0.0.1:8097/";
+fetch(LOCAL + "health").then(function(r){return r.json();}).then(function(j){
+  if (j && j.ok) { location.replace(LOCAL); } else { offline(); }
+}).catch(offline);
+function offline(){
+  document.getElementById("c").innerHTML =
+    "<h1>Dashboard server offline</h1>" +
+    "The job-hunt dashboard runs on your PC at <a href=\"" + LOCAL + "\">" + LOCAL + "</a>.<br><br>" +
+    "<small>On the PC: the keepalive task (JobHuntDashServer) auto-starts it within a minute &mdash; reload this page.<br>" +
+    "From a phone: reply in the bot chat &mdash; <b>apply &lt;n&gt;</b> &middot; <b>skip &lt;n&gt;</b> &middot; <b>log</b> &middot; <b>help</b>.</small>";
+}
+</script>
+</body></html>
